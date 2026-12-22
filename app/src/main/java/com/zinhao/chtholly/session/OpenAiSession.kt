@@ -51,7 +51,7 @@ class OpenAiSession private constructor(private var chatUrl: String) : NekoSessi
         .build()
 
     private var currentModel: RemoteModel
-    private val modelList: MutableList<RemoteModel> = ArrayList<RemoteModel>()
+
     private var systemPrompt = ""
     private val summarizePrompt = "使用不超过50字总结场景对话"
     private var charaDesc = ""
@@ -87,23 +87,8 @@ class OpenAiSession private constructor(private var chatUrl: String) : NekoSessi
         api = retrofit.create(OpenAiApi::class.java)
     }
 
-    private val gemmaUncensored = "gemma-4-e4b-uncensored-hauhaucs-aggressive"
-
-    private val qwen3Nsfw = "qwen3-vl-8b-nsfw-caption-v4.5"
-    private val qwen3p5_9b_uncensored = "qwen3.5-9b-uncensored-hauhaucs-aggressive"
-    private val qwen3p5_4b_uncensored = "qwen3.5-4b-uncensored-hauhaucs-aggressive"
-    private val qwen3p5_4b_nsfw_ara_i1 = "qwen3.5-4b-nsfw-ara-heretic-literotica-i1"
-
-    private val mimo_2p6_flash = "mimo-v2.6-flash"
-    private val mimo_2p6_pro = "mimo-v2.6-pro"
-
     init {
         initApi()
-        modelList.add(RemoteModel(mimo_2p6_flash))
-        modelList.add(RemoteModel(qwen3p5_4b_uncensored))
-        modelList.add(RemoteModel(mimo_2p6_pro))
-        modelList.add(RemoteModel(qwen3p5_9b_uncensored))
-        modelList.add(RemoteModel(qwen3p5_4b_nsfw_ara_i1))
         currentModel = modelList.get(0)
 
         scope.launch {
@@ -234,7 +219,7 @@ class OpenAiSession private constructor(private var chatUrl: String) : NekoSessi
     }
 
     override fun getModelList(): MutableList<RemoteModel> {
-        return modelList
+        return Companion.modelList
     }
 
     fun addContent(message: Message) {
@@ -911,6 +896,22 @@ class OpenAiSession private constructor(private var chatUrl: String) : NekoSessi
         const val MODEL_GPT_4O_MINI: String = "gpt-4o-mini"
         const val MODEL_GPT_4O: String = "gpt-4o"
 
+        private val gemmaUncensored = "gemma-4-e4b-uncensored-hauhaucs-aggressive"
+
+        private val qwen3Nsfw = "qwen3-vl-8b-nsfw-caption-v4.5"
+        private val qwen3p5_9b_uncensored = "qwen3.5-9b-uncensored-hauhaucs-aggressive"
+        private val qwen3p5_4b_uncensored = "qwen3.5-4b-uncensored-hauhaucs-aggressive"
+        private val qwen3p5_4b_nsfw_ara_i1 = "qwen3.5-4b-nsfw-ara-heretic-literotica-i1"
+
+        private val mimo_2p6_flash = "mimo-v2.6-flash"
+        private val mimo_2p6_pro = "mimo-v2.6-pro"
+        private val modelList: MutableList<RemoteModel> = arrayListOf<RemoteModel>(
+            RemoteModel(mimo_2p6_flash),
+            RemoteModel(qwen3p5_4b_uncensored),
+            RemoteModel(mimo_2p6_pro),
+            RemoteModel(qwen3p5_9b_uncensored),
+            RemoteModel(qwen3p5_4b_nsfw_ara_i1)
+        )
         private val dateFormat = SimpleDateFormat("yyyyMMdd", Locale.CHINA)
         private val dateTimeFormat = SimpleDateFormat("yyyy年MM月dd日 HH:mm:ss", Locale.CHINA)
         @JvmStatic

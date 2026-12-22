@@ -192,6 +192,8 @@ class SetupViewModel(application: Application) : AndroidViewModel(application) {
 
     private fun validateUrl(url: String?):Boolean{
         if(url == null) return false
+        if(url.isBlank()) return false
+
         return url.isEmpty() || // TTS 可选
                 (url.startsWith("http://") || url.startsWith("https://") && url.length>10)
     }

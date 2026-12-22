@@ -74,7 +74,7 @@
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_marginBottom="16dp"
-                android:visibility="gone"
+                android:visibility="visible"
                 android:text="scan"/>
 
         <!-- API Key 输入 -->
@@ -96,11 +96,30 @@
         </com.google.android.material.textfield.TextInputLayout>
 
         <TextView
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:text="API Key 将安全存储在本地"
-            android:textSize="12sp"
-            android:textColor="?android:attr/textColorSecondary"/>
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="API Key 将安全存储在本地"
+                android:textSize="12sp"
+                android:layout_marginBottom="16dp"
+                android:textColor="?android:attr/textColorSecondary"/>
+
+        <!-- API Key 输入 -->
+        <com.google.android.material.textfield.TextInputLayout
+                android:id="@+id/modelIdLayout"
+                style="@style/Widget.MaterialComponents.TextInputLayout.OutlinedBox"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:hint="Model ID"
+                app:startIconDrawable="@drawable/machine_learning_model_svgrepo_com"
+                android:layout_marginBottom="8dp">
+
+            <com.google.android.material.textfield.TextInputEditText
+                    android:id="@+id/etModelId"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:text="mimo-v2.6-flash"
+                    android:inputType="text"/>
+        </com.google.android.material.textfield.TextInputLayout>
 
     </LinearLayout>
 </ScrollView>
